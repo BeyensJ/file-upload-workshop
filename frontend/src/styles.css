@@ -1,0 +1,54 @@
+/* Thomas More "TM Colors Final" Design System */
+:root {
+  --tm-orange: #fa6432;
+  --tm-orange-hover: #e55322;
+  --tm-orange-soft: #fff3ee;
+  --tm-orange-border: #ffd2c2;
+
+  --tm-petrol: #00283c;
+  --tm-petrol-light: #0a3b54;
+  --tm-teal: #00627b;
+  --tm-teal-soft: #eef7f9;
+  --tm-aqua: #63c8c8;
+
+  --tm-peach: #ffc87b;
+  --tm-peach-soft: #fff8eb;
+  --tm-green: #86d278;
+  --tm-green-soft: #eef9ec;
+  --tm-green-dark: #1d5e14;
+  --tm-lime: #c8e163;
+
+  --tm-bg: #f4f6f8;
+  --tm-surface: #ffffff;
+  --tm-border: #d7e1e7;
+  --tm-text: #00283c;
+  --tm-muted: #526875;
+
+  --font-heading: 'Century Gothic', 'URW Gothic', 'Avant Garde', 'Futura', system-ui, -apple-system, sans-serif;
+  --font-body: Arial, 'Helvetica Neue', Helvetica, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--tm-bg);
+  color: var(--tm-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+code {
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,15 @@
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/bin/Debug/net10.0/FileStorage.Application.deps.json
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/bin/Debug/net10.0/FileStorage.Application.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/bin/Debug/net10.0/FileStorage.Application.pdb
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/bin/Debug/net10.0/FileStorage.Domain.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/bin/Debug/net10.0/FileStorage.Domain.pdb
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.csproj.AssemblyReference.cache
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.GeneratedMSBuildEditorConfig.editorconfig
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.AssemblyInfoInputs.cache
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.AssemblyInfo.cs
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.csproj.CoreCompileInputs.cache
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStor.FC19584B.Up2Date
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/refint/FileStorage.Application.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/FileStorage.Application.pdb
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Application/obj/Debug/net10.0/ref/FileStorage.Application.dll

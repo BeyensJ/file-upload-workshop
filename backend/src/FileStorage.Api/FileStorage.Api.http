@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5000/api
+
+### Health Check
+GET {{baseUrl}}/health
+
+### List Active Files & Domain Constraints
+GET {{baseUrl}}/files
+
+### Slice 2 (Step 1): Initiate Presigned S3 Upload (Claim-Check)
+# @name initUpload
+POST {{baseUrl}}/files/presigned/initiate
+Content-Type: application/json
+
+{
+  "fileName": "architecture-notes.txt",
+  "contentType": "text/plain",
+  "sizeBytes": 28
+}
+
+### Slice 2 (Step 2): Direct PUT to MinIO using uploadUrl returned above
+# Replace <PASTE_UPLOAD_URL> with uploadUrl from initUpload response
+PUT <PASTE_UPLOAD_URL>
+Content-Type: text/plain
+
+Hello direct-to-MinIO world!
+
+### Slice 2 (Step 3): Confirm Upload after S3 PUT completes
+# Replace <FILE_ID> with fileId from initUpload response
+POST {{baseUrl}}/files/<FILE_ID>/confirm
+
+### Slice 3: Get Short-Lived Presigned Download URL
+GET {{baseUrl}}/files/<FILE_ID>/download-url
+
+### Slice 3: Delete File (Soft-delete DB + Domain Event deletes MinIO blob)
+DELETE {{baseUrl}}/files/<FILE_ID>

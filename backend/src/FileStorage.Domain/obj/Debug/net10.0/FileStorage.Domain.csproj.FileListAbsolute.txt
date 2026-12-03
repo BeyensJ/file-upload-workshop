@@ -1,0 +1,11 @@
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/bin/Debug/net10.0/FileStorage.Domain.deps.json
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/bin/Debug/net10.0/FileStorage.Domain.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/bin/Debug/net10.0/FileStorage.Domain.pdb
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.AssemblyInfoInputs.cache
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.AssemblyInfo.cs
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.csproj.CoreCompileInputs.cache
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/refint/FileStorage.Domain.dll
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/FileStorage.Domain.pdb
+/home/beyensj/Documents/Personal/Privé/Projects/FileStorage/backend/src/FileStorage.Domain/obj/Debug/net10.0/ref/FileStorage.Domain.dll

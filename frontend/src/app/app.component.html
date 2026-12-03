@@ -1,0 +1,250 @@
+<div class="tm-page">
+  <div class="tm-accent-strip"></div>
+
+  <header class="tm-hero">
+    <img
+      src="tm-rising-o.svg"
+      alt=""
+      aria-hidden="true"
+      class="tm-hero-watermark"
+    />
+    <div class="tm-hero-inner">
+      <div class="tm-brand-block">
+        <div class="tm-logo-row">
+          <img src="tm-logo.svg" alt="Thomas More" class="tm-logo" />
+          <span class="tm-tag">4-HOUR CASE STUDY</span>
+        </div>
+        <h1>File Storage in C#, DDD &amp; Angular</h1>
+        <p class="tm-subtitle">
+          Clean Architecture · FastEndpoints Vertical Slices · SQLite · MinIO S3
+        </p>
+      </div>
+
+      <div class="tm-quick-links">
+        <a
+          href="http://localhost:5000/swagger"
+          target="_blank"
+          rel="noopener"
+          class="tm-hero-link"
+        >
+          <span class="dot dot-orange"></span>
+          FastEndpoints Swagger (:5000)
+        </a>
+        <a
+          href="http://localhost:9001"
+          target="_blank"
+          rel="noopener"
+          class="tm-hero-link"
+        >
+          <span class="dot dot-aqua"></span>
+          MinIO Console (:9001)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    @if (errorBanner(); as err) {
+      <div class="error-banner" role="alert">
+        <div class="error-content">
+          <span class="error-pill">{{ err.code }}</span>
+          <span>{{ err.message }}</span>
+        </div>
+        <button type="button" class="dismiss-btn" (click)="dismissError()">
+          Dismiss
+        </button>
+      </div>
+    }
+
+    <section class="tm-card tm-card-orange">
+      <div class="mode-header">
+        <div>
+          <span class="section-eyebrow">UPLOAD TOPOLOGY</span>
+          <h2>Choose Your Vertical Slice</h2>
+        </div>
+        <div class="segmented" role="tablist">
+          <button
+            type="button"
+            [class.active]="uploadMode() === 'presigned'"
+            (click)="setMode('presigned')"
+          >
+            Slice 2 · Presigned S3 URL (Claim-Check)
+          </button>
+          <button
+            type="button"
+            [class.active]="uploadMode() === 'stream'"
+            (click)="setMode('stream')"
+          >
+            Slice 1 · Server-Proxied Stream
+          </button>
+        </div>
+      </div>
+
+      @if (uploadMode() === 'presigned') {
+        <div class="mode-note note-teal">
+          <strong>Claim-Check Pattern:</strong> C# creates a
+          <code>PendingUpload</code> aggregate in SQLite and signs a 10-minute
+          PUT URL. Angular uploads bytes
+          <strong>directly to MinIO (:9000)</strong> via
+          <code>HttpBackend</code>, then confirms via S3
+          <code>HeadObject</code> — zero file bytes pass through Kestrel!
+        </div>
+      } @else {
+        <div class="mode-note note-orange">
+          <strong>Server-Proxied Stream:</strong> Angular posts
+          <code>multipart/form-data</code> to
+          <code>POST /api/files/stream</code>, piping
+          <code>IFormFile.OpenReadStream()</code> straight to MinIO with
+          compensating S3 rollback if SQLite fails.
+        </div>
+      }
+
+      <label
+        class="dropzone"
+        [class.dragging]="isDragging()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
+        <input
+          type="file"
+          hidden
+          (change)="onFileSelected($event)"
+          [disabled]="!!activeUpload()"
+        />
+        <div class="dropzone-content">
+          <div class="upload-badge" aria-hidden="true">↑</div>
+          <div class="drop-title">Drop a file here or click to browse</div>
+          <div class="drop-sub">
+            Max {{ maxFileSizeMb() }} MB · Allowed: PNG, JPEG, WebP, GIF, SVG,
+            PDF, TXT, CSV, MD, JSON, ZIP
+            <span class="easter-egg">(no carrier pigeons or Base64 textareas required)</span>
+          </div>
+        </div>
+      </label>
+
+      @if (activeUpload(); as up) {
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>
+              <strong>{{ uploadingFileName() }}</strong> — {{ phaseLabel() }}
+            </span>
+            <span class="progress-pct">{{ up.percent }}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="up.percent"></div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <section class="tm-card tm-card-teal">
+      <div class="table-header">
+        <div>
+          <span class="section-eyebrow section-eyebrow-teal">SQLITE + MINIO STATE</span>
+          <h2>StoredFile Aggregates ({{ files().length }})</h2>
+        </div>
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="refreshFiles()"
+          [disabled]="isLoading()"
+        >
+          {{ isLoading() ? 'Refreshing...' : '↻ Refresh List' }}
+        </button>
+      </div>
+
+      @if (files().length === 0) {
+        <div class="empty-state">
+          <p class="empty-title">No StoredFile aggregates yet</p>
+          <p class="empty-sub">
+            Drop a PDF, image, or text document above to watch DDD Value Objects,
+            FastEndpoints, SQLite, and MinIO S3 work together.
+          </p>
+        </div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Original Name</th>
+                <th>S3 StorageKey</th>
+                <th>Type &amp; Size</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (file of files(); track file.id) {
+                <tr>
+                  <td class="filename-cell">{{ file.originalName }}</td>
+                  <td><code class="key-code">{{ file.storageKey }}</code></td>
+                  <td>
+                    <div class="size-val">{{ file.formattedSize }}</div>
+                    <small class="muted">{{ file.contentType }}</small>
+                  </td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.badge-presigned]="file.uploadMethod === 'PresignedUrl'"
+                      [class.badge-stream]="file.uploadMethod === 'ServerStream'"
+                    >
+                      {{ file.uploadMethod }}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.badge-available]="file.status === 'Available'"
+                      [class.badge-pending]="file.status === 'PendingUpload'"
+                    >
+                      {{ file.status }}
+                    </span>
+                  </td>
+                  <td class="muted">{{ file.createdAtUtc | date: 'HH:mm:ss' }}</td>
+                  <td class="actions-cell">
+                    <button
+                      type="button"
+                      class="action-btn primary"
+                      [disabled]="file.status !== 'Available'"
+                      (click)="downloadViaPresignedUrl(file)"
+                      title="Slice 3: Presigned S3 GET URL"
+                    >
+                      S3 URL
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      [disabled]="file.status !== 'Available'"
+                      (click)="downloadViaApiStream(file)"
+                      title="Slice 1: Stream through C# API"
+                    >
+                      Stream
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      (click)="deleteFile(file)"
+                      title="Delete aggregate + S3 object via Domain Event"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="tm-footer">
+    <div class="tm-footer-inner">
+      <span><strong>THOMAS MORE</strong> · File Storage Workshop Case Study</span>
+      <span>C# .NET 10 · DDD · Clean Architecture · FastEndpoints · Angular 19</span>
+    </div>
+  </footer>
+</div>
