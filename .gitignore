@@ -1,0 +1,18 @@
+# .NET
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+# Angular / Node / Bun
+**/node_modules/
+**/dist/
+**/.angular/
+
+# OS / IDE
+.DS_Store
+.idea/
